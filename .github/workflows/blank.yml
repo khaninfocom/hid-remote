@@ -1,4 +1,4 @@
-name: Build Jio BLE Keypad APK
+name: Build Jio Alexa Remote v2
 
 on:
   push:
@@ -10,24 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Unzip project
-        run: unzip -o JioBleKeypadApp.zip -d jio_app
-
+      - run: unzip -o JioAlexaRemote_v2.zip -d jio_v2
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Build Debug APK
-        working-directory: jio_app
+      - working-directory: jio_v2
         run: gradle assembleDebug --no-daemon
-
       - uses: actions/upload-artifact@v4
         with:
-          name: JioBleKeypad-APK
-          path: jio_app/app/build/outputs/apk/debug/app-debug.apk
+          name: JioAlexaRemote-v2-APK
+          path: jio_v2/app/build/outputs/apk/debug/app-debug.apk
